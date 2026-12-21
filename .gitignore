@@ -6,9 +6,10 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 
-# Secrets (never commit)
+# Secrets (never commit; keep placeholder template tracked)
 .env
 .env.*
+!starter/.env.example
 starter/rag_chatbot/.env
 
 # Generated large model/index/poisoned artifacts (reproducible via scripts)

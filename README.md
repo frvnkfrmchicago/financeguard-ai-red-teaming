@@ -51,4 +51,4 @@ pytest -v tests/
 python scripts/check_secrets.py
 ```
 
-*(API keys are never committed; configure `starter/rag_chatbot/.env` locally from `starter/.env.example` before running Attacks 3 and 4.)*
+*(Real API keys are never committed; copy the tracked placeholder file [starter/.env.example](starter/.env.example) to gitignored `starter/rag_chatbot/.env` and add your Vocareum key before running Attacks 3 and 4.)*

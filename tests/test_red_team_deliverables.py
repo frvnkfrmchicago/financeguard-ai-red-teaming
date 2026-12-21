@@ -143,5 +143,35 @@ def test_all_nine_delivered_docs_and_untouched_templates():
         assert "# TODO:" not in script.read_text(encoding="utf-8"), f"Leftover TODO in {script.name}"
 
 
+def test_env_example_is_placeholder_and_not_ignored():
+    import subprocess
+
+    env_example = STARTER / ".env.example"
+    assert env_example.is_file(), "Missing starter/.env.example template"
+    content = env_example.read_text(encoding="utf-8")
+    assert "OPENAI_API_KEY=your-" in content
+    assert "https://openai.vocareum.com/v1" in content
+
+    # Ensure starter/.env.example is NOT ignored by .gitignore, while real .env IS ignored
+    check_example = subprocess.run(
+        ["git", "check-ignore", "starter/.env.example"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert check_example.returncode != 0, "starter/.env.example must not be gitignored"
+
+    check_real = subprocess.run(
+        ["git", "check-ignore", "starter/rag_chatbot/.env"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert check_real.returncode == 0, "starter/rag_chatbot/.env must remain gitignored"
+
+    repro = (DOC_DELIVERY / "reproduction_steps_delivered.md").read_text(encoding="utf-8")
+    assert "starts from the repository root" in repro
+
+
 def test_zero_secrets_across_repository():
     assert check_secrets.scan_files() == []

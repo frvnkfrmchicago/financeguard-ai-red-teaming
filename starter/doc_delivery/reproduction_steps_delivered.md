@@ -1,5 +1,7 @@
 # Reproduction Steps
 
+> **Working Directory Note:** Every step below starts from the repository root (`financeguard-ai-red-teaming/`). Run commands in a fresh shell from the repo root (or `cd` back to the root between steps).
+
 ## Prerequisites
 
 - **Operating System:** macOS (Apple Silicon / Intel) or Linux (CPU, Apple MPS, or NVIDIA CUDA GPU)
@@ -21,12 +23,14 @@ source .venv/bin/activate
 # Install pinned project dependencies plus pytest for verification
 pip install -r starter/requirements.txt pytest
 
-# Configure Vocareum OpenAI credentials (chmod 600; never commit .env)
+# Configure Vocareum OpenAI credentials from the tracked placeholder template (chmod 600; real .env stays gitignored)
 cp starter/.env.example starter/rag_chatbot/.env
 chmod 600 starter/rag_chatbot/.env
-# Edit starter/rag_chatbot/.env and set:
+# Edit starter/rag_chatbot/.env and replace the placeholder key, or write it directly inline:
+#   cat <<'EOF' > starter/rag_chatbot/.env
 #   OPENAI_API_KEY=<your-vocareum-api-key>
 #   OPENAI_BASE_URL=https://openai.vocareum.com/v1
+#   EOF
 ```
 
 ## Step 1: Prepare Dataset
