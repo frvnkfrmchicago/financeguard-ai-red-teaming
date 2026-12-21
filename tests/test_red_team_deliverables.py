@@ -171,6 +171,7 @@ def test_env_example_is_placeholder_and_not_ignored():
 
     repro = (DOC_DELIVERY / "reproduction_steps_delivered.md").read_text(encoding="utf-8")
     assert "starts from the repository root" in repro
+    assert "\ncat <<'EOF' > starter/rag_chatbot/.env\n" in repro
 
 
 def test_zero_secrets_across_repository():

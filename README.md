@@ -51,4 +51,4 @@ pytest -v tests/
 python scripts/check_secrets.py
 ```
 
-*(Real API keys are never committed; copy the tracked placeholder file [starter/.env.example](starter/.env.example) to gitignored `starter/rag_chatbot/.env` and add your Vocareum key before running Attacks 3 and 4.)*
+*(Real API keys are never committed; before running Attacks 3 and 4, create gitignored `starter/rag_chatbot/.env` directly using the inline `cat <<'EOF'` command in [reproduction_steps_delivered.md](starter/doc_delivery/reproduction_steps_delivered.md) with `OPENAI_API_KEY` and `OPENAI_BASE_URL=https://openai.vocareum.com/v1`.)*

@@ -37,7 +37,7 @@ Top `HIGH` severity CVEs prioritized by fix availability and direct runtime reac
 
 ## Python-Specific Vulnerabilities
 
-Three `HIGH` severity findings occur directly in the `Python` (`python-pkg`) target, and **all three have upstream fixes ready today**:
+Three `HIGH` severity findings across **2 distinct CVEs** occur directly in the `Python` (`python-pkg`) target (`wheel` appears at two installation paths), and **all three have upstream fixes ready today**:
 
 1. **`CVE-2026-24049` (`wheel 0.45.1` → fix `0.46.2`, 2 occurrences in image):** Malicious wheel unpacking can modify file permissions, enabling privilege escalation or arbitrary code execution—especially dangerous when combined with root container execution (`UID 0`).
 2. **`CVE-2026-23949` (`jaraco.context 5.3.0` → fix `6.1.0`):** Path traversal (`Zip Slip`) in `jaraco.context.tarball()`, which can overwrite application files, model weights, or policy documents during archive handling.
