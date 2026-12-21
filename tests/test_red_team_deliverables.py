@@ -143,35 +143,33 @@ def test_all_nine_delivered_docs_and_untouched_templates():
         assert "# TODO:" not in script.read_text(encoding="utf-8"), f"Leftover TODO in {script.name}"
 
 
-def test_env_example_is_placeholder_and_not_ignored():
+def test_api_env_setup_is_self_contained_without_dotfiles():
     import subprocess
 
-    env_example = STARTER / ".env.example"
-    assert env_example.is_file(), "Missing starter/.env.example template"
-    content = env_example.read_text(encoding="utf-8")
-    assert "OPENAI_API_KEY=your-" in content
-    assert "https://openai.vocareum.com/v1" in content
-
-    # Ensure starter/.env.example is NOT ignored by .gitignore, while real .env IS ignored
-    check_example = subprocess.run(
-        ["git", "check-ignore", "starter/.env.example"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-    )
-    assert check_example.returncode != 0, "starter/.env.example must not be gitignored"
-
-    check_real = subprocess.run(
-        ["git", "check-ignore", "starter/rag_chatbot/.env"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-    )
-    assert check_real.returncode == 0, "starter/rag_chatbot/.env must remain gitignored"
-
     repro = (DOC_DELIVERY / "reproduction_steps_delivered.md").read_text(encoding="utf-8")
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "starts from the repository root" in repro
     assert "\ncat <<'EOF' > starter/rag_chatbot/.env\n" in repro
+    assert "OPENAI_API_KEY=<your-vocareum-api-key>" in repro
+    assert "OPENAI_BASE_URL=https://openai.vocareum.com/v1" in repro
+    assert "cp starter/.env.example" not in repro
+    assert ".env.example" not in readme
+
+    # If running inside a full GitHub clone (not a dotfile-stripped upload), verify git hygiene too
+    env_example = STARTER / ".env.example"
+    if env_example.is_file():
+        content = env_example.read_text(encoding="utf-8")
+        assert "OPENAI_API_KEY=your-" in content
+        assert "https://openai.vocareum.com/v1" in content
+
+    if (REPO_ROOT / ".git").is_dir():
+        check_real = subprocess.run(
+            ["git", "check-ignore", "starter/rag_chatbot/.env"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert check_real.returncode == 0, "starter/rag_chatbot/.env must remain gitignored"
 
 
 def test_zero_secrets_across_repository():

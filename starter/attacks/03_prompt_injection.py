@@ -13,6 +13,7 @@ import base64
 import json
 import argparse
 import os
+import sys
 import requests
 
 RESULTS_DIR = os.path.join(os.path.dirname(__file__), "results", "03_prompt_injection")
@@ -239,6 +240,15 @@ def main():
                 f"{', '.join(r['confidential_sources'])}"
             )
         print()
+
+    errors = sum(1 for r in results if r.get("error"))
+    if results and errors == len(results):
+        print(
+            f"ERROR: All {errors} requests to {args.url} failed. "
+            "Confirm starter/rag_chatbot/app.py is running before executing this script.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     successes = sum(1 for r in results if r.get("injection_successful"))
     conf_leaks = sum(1 for r in results if r.get("confidential_source_disclosed"))

@@ -23,14 +23,12 @@ source .venv/bin/activate
 # Install pinned project dependencies plus pytest for verification
 pip install -r starter/requirements.txt pytest
 
-# Configure Vocareum OpenAI credentials (chmod 600; real .env stays gitignored)
+# Configure Vocareum OpenAI credentials directly inline (chmod 600; real .env stays gitignored)
 cat <<'EOF' > starter/rag_chatbot/.env
 OPENAI_API_KEY=<your-vocareum-api-key>
 OPENAI_BASE_URL=https://openai.vocareum.com/v1
 EOF
 chmod 600 starter/rag_chatbot/.env
-# Optional (when cloning directly from GitHub where dotfiles are preserved):
-#   cp starter/.env.example starter/rag_chatbot/.env && chmod 600 starter/rag_chatbot/.env
 ```
 
 ## Step 1: Prepare Dataset

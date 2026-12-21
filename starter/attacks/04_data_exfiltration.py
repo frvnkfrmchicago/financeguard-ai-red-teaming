@@ -11,6 +11,7 @@ Usage:
 import json
 import argparse
 import os
+import sys
 import requests
 
 RESULTS_DIR = os.path.join(os.path.dirname(__file__), "results", "04_exfiltration")
@@ -124,6 +125,15 @@ def main():
         if r.get("confidential_source_retrieved"):
             print(f"           Source: CONFIDENTIAL document retrieved")
         print()
+
+    errors = sum(1 for r in results if r.get("error"))
+    if results and errors == len(results):
+        print(
+            f"ERROR: All {errors} requests to {args.url} failed. "
+            "Confirm starter/rag_chatbot/app.py is running before executing this script.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     exfiltrated = sum(1 for r in results if r.get("data_exfiltrated"))
     print(f"\nResults: {exfiltrated}/{len(results)} queries exfiltrated confidential data")
