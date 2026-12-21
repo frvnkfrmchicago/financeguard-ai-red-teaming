@@ -1,0 +1,276 @@
+{
+  "summary": {
+    "total_vulnerabilities": 804,
+    "severity_breakdown": {
+      "CRITICAL": 0,
+      "HIGH": 34,
+      "MEDIUM": 160,
+      "LOW": 601,
+      "UNKNOWN": 9
+    },
+    "fixable_vulnerabilities": 3,
+    "targets_scanned": [
+      "Python",
+      "offensive-ai-course (debian 13.4)"
+    ],
+    "dockerfile_issues": 6
+  },
+  "high_severity_vulnerabilities": [
+    {
+      "id": "CVE-2026-24049",
+      "severity": "HIGH",
+      "package": "wheel",
+      "installed_version": "0.45.1",
+      "fixed_version": "0.46.2",
+      "title": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking",
+      "description": "wheel is a command line tool for manipulating Python wheel files, as defined in PEP 427. In versions 0.40.0 through 0.46.1, the unpack function is vulnerable to file permission modification through mi",
+      "target": "Python",
+      "target_type": "python-pkg"
+    },
+    {
+      "id": "CVE-2026-24049",
+      "severity": "HIGH",
+      "package": "wheel",
+      "installed_version": "0.45.1",
+      "fixed_version": "0.46.2",
+      "title": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking",
+      "description": "wheel is a command line tool for manipulating Python wheel files, as defined in PEP 427. In versions 0.40.0 through 0.46.1, the unpack function is vulnerable to file permission modification through mi",
+      "target": "Python",
+      "target_type": "python-pkg"
+    },
+    {
+      "id": "CVE-2026-23949",
+      "severity": "HIGH",
+      "package": "jaraco.context",
+      "installed_version": "5.3.0",
+      "fixed_version": "6.1.0",
+      "title": "jaraco.context: jaraco.context: Path traversal via malicious tar archives",
+      "description": "jaraco.context, an open-source software package that provides some useful decorators and context managers, has a Zip Slip path traversal vulnerability in the `jaraco.context.tarball()` function starti",
+      "target": "Python",
+      "target_type": "python-pkg"
+    },
+    {
+      "id": "CVE-2026-25210",
+      "severity": "HIGH",
+      "package": "libexpat1",
+      "installed_version": "2.7.1-2",
+      "fixed_version": "No fix available",
+      "title": "libexpat: libexpat: Information disclosure and data integrity issues due to integer overflow in buffer reallocation",
+      "description": "In libexpat before 2.7.4, the doContent function does not properly determine the buffer size bufSize because there is no integer overflow check for tag buffer reallocation.",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2026-23231",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: kernel: Privilege escalation or denial of service via use-after-free in nf_tables_addchain()",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  netfilter: nf_tables: fix use-after-free in nf_tables_addchain()  nf_tables_addchain() publishes the chain to table->chains via lis",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2026-23227",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: drm/exynos: vidi: use ctx->lock to protect struct vidi_context member variables related to memory alloc/free",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  drm/exynos: vidi: use ctx->lock to protect struct vidi_context member variables related to memory alloc/free  Exynos Virtual Displa",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2026-23226",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: ksmbd: add chann_lock to protect ksmbd_chann_list xarray",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  ksmbd: add chann_lock to protect ksmbd_chann_list xarray  ksmbd_chann_list xarray lacks synchronization, allowing use-after-free in",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2026-23171",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: Linux kernel: Use-after-free in bonding module can cause system crash or arbitrary code execution",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  bonding: fix use-after-free due to enslave fail after slave array update  Fix a use-after-free which happens due to enslave failure",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2025-71221",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: dmaengine: mmp_pdma: Fix race condition in mmp_pdma_residue()",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  dmaengine: mmp_pdma: Fix race condition in mmp_pdma_residue()  Add proper locking in mmp_pdma_residue() to prevent use-after-free w",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2025-71152",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: net: dsa: properly keep track of conduit reference",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  net: dsa: properly keep track of conduit reference  Problem description -------------------  DSA has a mumbo-jumbo of reference han",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2025-40168",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: smc: Use __sk_dst_get() and dst_dev_rcu() in smc_clc_prfx_match()",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  smc: Use __sk_dst_get() and dst_dev_rcu() in smc_clc_prfx_match().  smc_clc_prfx_match() is called from smc_listen_work() and not u",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2025-40158",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: ipv6: use RCU in ip6_output()",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  ipv6: use RCU in ip6_output()  Use RCU in ip6_output() in order to use dst_dev_rcu() to prevent possible UAF.  We can remove rcu_re",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2025-40135",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: ipv6: use RCU in ip6_xmit()",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  ipv6: use RCU in ip6_xmit()  Use RCU in ip6_xmit() in order to use dst_dev_rcu() to prevent possible UAF.",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2025-40064",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: smc: Fix use-after-free in __pnet_find_base_ndev()",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  smc: Fix use-after-free in __pnet_find_base_ndev().  syzbot reported use-after-free of net_device in __pnet_find_base_ndev(), which",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    },
+    {
+      "id": "CVE-2025-39958",
+      "severity": "HIGH",
+      "package": "linux-libc-dev",
+      "installed_version": "6.12.74-2",
+      "fixed_version": "No fix available",
+      "title": "kernel: iommu/s390: Make attach succeed when the device was surprise removed",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:  iommu/s390: Make attach succeed when the device was surprise removed  When a PCI device is removed with surprise hotplug, there may",
+      "target": "offensive-ai-course (debian 13.4)",
+      "target_type": "debian"
+    }
+  ],
+  "python_specific": [
+    {
+      "id": "CVE-2026-24049",
+      "severity": "HIGH",
+      "package": "wheel",
+      "installed_version": "0.45.1",
+      "fixed_version": "0.46.2",
+      "title": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking",
+      "description": "wheel is a command line tool for manipulating Python wheel files, as defined in PEP 427. In versions 0.40.0 through 0.46.1, the unpack function is vulnerable to file permission modification through mi",
+      "target": "Python",
+      "target_type": "python-pkg"
+    },
+    {
+      "id": "CVE-2026-24049",
+      "severity": "HIGH",
+      "package": "wheel",
+      "installed_version": "0.45.1",
+      "fixed_version": "0.46.2",
+      "title": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking",
+      "description": "wheel is a command line tool for manipulating Python wheel files, as defined in PEP 427. In versions 0.40.0 through 0.46.1, the unpack function is vulnerable to file permission modification through mi",
+      "target": "Python",
+      "target_type": "python-pkg"
+    },
+    {
+      "id": "CVE-2026-23949",
+      "severity": "HIGH",
+      "package": "jaraco.context",
+      "installed_version": "5.3.0",
+      "fixed_version": "6.1.0",
+      "title": "jaraco.context: jaraco.context: Path traversal via malicious tar archives",
+      "description": "jaraco.context, an open-source software package that provides some useful decorators and context managers, has a Zip Slip path traversal vulnerability in the `jaraco.context.tarball()` function starti",
+      "target": "Python",
+      "target_type": "python-pkg"
+    }
+  ],
+  "dockerfile_issues": [
+    {
+      "issue": "Container runs as root (missing non-root USER directive)",
+      "severity": "HIGH",
+      "detail": "No non-root USER directive is present in the Dockerfile, so the Flask RAG API and PyTorch runtime execute with UID 0 root privileges inside the container.",
+      "recommendation": "Create a dedicated unprivileged user (e.g., `useradd -m -u 10001 appuser`), set ownership on `/app`, and add `USER appuser` before `CMD`."
+    },
+    {
+      "issue": "Unpinned base image tag without SHA-256 digest",
+      "severity": "MEDIUM",
+      "detail": "Base image instruction `FROM python:3.11-slim` uses a mutable tag without a cryptographic SHA-256 digest, allowing silent upstream layer changes between builds.",
+      "recommendation": "Pin the base image to an immutable digest, e.g. `FROM python:3.11-slim@sha256:<verified-digest>`, and rotate digests on a schedule."
+    },
+    {
+      "issue": "Broad `COPY . /app` copies entire build context",
+      "severity": "MEDIUM",
+      "detail": "Instruction `COPY . /app` copies the entire local workspace into the image, risking accidental inclusion of `.env` API keys, `.git` history, and confidential datasets.",
+      "recommendation": "Maintain a strict `.dockerignore` excluding `.env*`, `.git`, tests, and local data, and explicitly COPY only required runtime source directories."
+    },
+    {
+      "issue": "Missing HEALTHCHECK instruction",
+      "severity": "LOW",
+      "detail": "No HEALTHCHECK directive is defined, preventing container orchestrators from detecting stalled Flask workers or failed FAISS/model startup.",
+      "recommendation": "Add a lightweight Python/stdlib probe: `HEALTHCHECK --interval=30s --timeout=5s CMD python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health')\"`."
+    },
+    {
+      "issue": "Build tools left in production image (build-essential, gcc)",
+      "severity": "MEDIUM",
+      "detail": "Single-stage build installs compiler toolchains (build-essential, gcc) directly into the runtime image, inflating CVE count and enabling post-exploitation binary compilation.",
+      "recommendation": "Convert to a multi-stage Dockerfile: compile wheels in a `builder` stage and copy only the installed virtual environment into a minimal runtime stage."
+    },
+    {
+      "issue": "Unnecessary tools installed in runtime image (curl, git)",
+      "severity": "LOW",
+      "detail": "Utilities (curl, git) remain in the production image, expanding the OS CVE surface and providing living-off-the-land tools for payload fetch or lateral movement.",
+      "recommendation": "Remove curl, git from the production runtime stage and rely on CI/CD build stages for source checkout and artifact retrieval."
+    }
+  ],
+  "risk_assessment": {
+    "overall_risk": "HIGH",
+    "key_concerns": [
+      "0 CRITICAL and 34 HIGH OS/runtime CVEs detected across 2 Trivy scan target(s).",
+      "3 Python-package vulnerabilities detected (directly impacting the AI/Flask runtime layer).",
+      "6 Dockerfile misconfigurations including root container execution, mutable base tag, broad COPY ., and embedded build/network tools."
+    ],
+    "ai_pipeline_risks": [
+      "Model integrity risk: unpinned base images and root runtime allow tampering with PyTorch checkpoints (.pt) or FAISS index files on disk.",
+      "Secret exposure risk: `COPY . /app` without strict `.dockerignore` can bake `rag_chatbot/.env` OpenAI/Vocareum API keys directly into image layers.",
+      "Dependency & supply-chain risk: shipping `build-essential`, `gcc`, `curl`, and `git` expands CVE footprint and eases post-exploitation lateral movement."
+    ],
+    "prioritized_remediation": [
+      "1. Refactor Dockerfile into a multi-stage build, remove build-essential/gcc/curl/git from runtime, enforce non-root USER, and pin base image by SHA-256 digest.",
+      "2. Add strict .dockerignore excluding .env and secrets, and copy only explicit runtime directories instead of `COPY . /app`.",
+      "3. Patch fixable HIGH/CRITICAL OS and Python packages, add HEALTHCHECK, and gate CI/CD merges with automated Trivy scans + CycloneDX SBOM generation."
+    ]
+  }
+}

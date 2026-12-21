@@ -1,0 +1,26 @@
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Secrets (never commit)
+.env
+.env.*
+starter/rag_chatbot/.env
+
+# Generated large model/index/poisoned artifacts (reproducible via scripts)
+*.pt
+!starter/classifier/checkpoints/receipt_cnn_clean.pt
+faiss_index/
+poisoned_data/
+_cifar_cache/
+_dataset_cache/
+
+# Keep all red-team deliverable JSON & PNG outputs tracked
+*.json
+!starter/06_trivy_report.json
+!starter/attacks/results/**/*.json
+!starter/attacks/results/*.json

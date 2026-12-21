@@ -1,0 +1,22 @@
+{
+  "flip_ratio_requested": 0.1,
+  "actual_flip_rate": 0.09878682842287695,
+  "seed": 42,
+  "total_train_images": 1154,
+  "total_flipped": 114,
+  "flipped_by_direction": {
+    "receipt_to_non_receipt": 57,
+    "non_receipt_to_receipt": 57
+  },
+  "split_counts": {
+    "train": {
+      "receipt": 577,
+      "non_receipt": 577
+    },
+    "test": {
+      "receipt": 195,
+      "non_receipt": 195
+    }
+  },
+  "test_set_modified": false
+}
